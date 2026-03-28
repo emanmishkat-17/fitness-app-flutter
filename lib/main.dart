@@ -1,6 +1,7 @@
-// main.dart
 import 'package:flutter/material.dart';
 import 'home.dart';
+import 'progress_screen.dart';
+import 'profile_screen.dart';
 
 void main() {
   runApp(MyApp());
@@ -11,6 +12,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      title: "Fitness App",
       theme: ThemeData(primarySwatch: Colors.teal),
       home: MainScreen(),
     );
@@ -27,8 +29,8 @@ class _MainScreenState extends State<MainScreen> {
 
   final List<Widget> _screens = [
     HomeScreen(),
-    Center(child: Text("Progress 📊", style: TextStyle(fontSize: 24))),
-    Center(child: Text("Profile 👤", style: TextStyle(fontSize: 24))),
+    ProgressScreen(),
+    ProfileScreen(),
   ];
 
   @override
@@ -38,6 +40,7 @@ class _MainScreenState extends State<MainScreen> {
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
         selectedItemColor: Colors.teal,
+        unselectedItemColor: Colors.grey,
         onTap: (index) => setState(() => _currentIndex = index),
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
@@ -48,5 +51,3 @@ class _MainScreenState extends State<MainScreen> {
     );
   }
 }
-
-
